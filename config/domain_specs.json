@@ -1,0 +1,102 @@
+{
+  "study": {
+    "STUDYID": "CDISCPILOT01",
+    "STUDYTITLE": "Safety and Efficacy of Low and High Dose Xanomeline vs Placebo",
+    "PHASE": "PHASE III",
+    "SPONSOR": "CDISC Pilot"
+  },
+  "domains": {
+    "DM": {
+      "label": "Demographics",
+      "class": "Special Purpose",
+      "key_variables": ["USUBJID"],
+      "required_variables": ["STUDYID","DOMAIN","USUBJID","SUBJID","RFSTDTC","RFENDTC","SITEID","AGE","AGEU","SEX","RACE","ETHNIC","ARMCD","ARM","ACTARMCD","ACTARM"],
+      "controlled_terms": {
+        "SEX":   ["M","F","U","UNDIFFERENTIATED"],
+        "RACE":  ["WHITE","BLACK OR AFRICAN AMERICAN","ASIAN","AMERICAN INDIAN OR ALASKA NATIVE","NATIVE HAWAIIAN OR OTHER PACIFIC ISLANDER","MULTIPLE","OTHER","UNKNOWN","NOT REPORTED"],
+        "ETHNIC":["HISPANIC OR LATINO","NOT HISPANIC OR LATINO","UNKNOWN","NOT REPORTED"],
+        "AGEU": ["YEARS"]
+      }
+    },
+    "AE": {
+      "label": "Adverse Events",
+      "class": "Events",
+      "key_variables": ["USUBJID","AESEQ"],
+      "required_variables": ["STUDYID","DOMAIN","USUBJID","AESEQ","AETERM","AEDECOD","AEBODSYS","AESTDTC","AESEV","AESER","AEREL","AEOUT"],
+      "controlled_terms": {
+        "AESEV":  ["MILD","MODERATE","SEVERE"],
+        "AESER":  ["Y","N"],
+        "AEREL":  ["RELATED","NOT RELATED","POSSIBLY RELATED","PROBABLY RELATED","UNLIKELY RELATED","UNASSESSABLE/UNCLASSIFIABLE"],
+        "AEOUT":  ["RECOVERED/RESOLVED","NOT RECOVERED/NOT RESOLVED","RECOVERING/RESOLVING","RECOVERED/RESOLVED WITH SEQUELAE","FATAL","UNKNOWN"]
+      }
+    },
+    "LB": {
+      "label": "Laboratory Test Results",
+      "class": "Findings",
+      "key_variables": ["USUBJID","LBSEQ"],
+      "required_variables": ["STUDYID","DOMAIN","USUBJID","LBSEQ","VISITNUM","LBTESTCD","LBTEST","LBORRES","LBORRESU","LBSTRESN","LBSTRESU","LBDTC"],
+      "controlled_terms": {}
+    },
+    "VS": {
+      "label": "Vital Signs",
+      "class": "Findings",
+      "key_variables": ["USUBJID","VSSEQ"],
+      "required_variables": ["STUDYID","DOMAIN","USUBJID","VSSEQ","VISITNUM","VSTESTCD","VSTEST","VSORRES","VSORRESU","VSSTRESN","VSSTRESU","VSDTC"],
+      "controlled_terms": {}
+    },
+    "EX": {
+      "label": "Exposure",
+      "class": "Interventions",
+      "key_variables": ["USUBJID","EXSEQ"],
+      "required_variables": ["STUDYID","DOMAIN","USUBJID","EXSEQ","EXTRT","EXDOSE","EXDOSU","EXDOSFRQ","EXROUTE","EXSTDTC","EXENDTC"],
+      "controlled_terms": {
+        "EXROUTE": ["ORAL","TRANSDERMAL","INTRAVENOUS","SUBCUTANEOUS","INTRAMUSCULAR","TOPICAL"],
+        "EXDOSFRQ": ["QD","BID","TID","QID","Q2W","Q4W","ONCE"]
+      }
+    },
+    "CM": {
+      "label": "Concomitant and Prior Medications",
+      "class": "Interventions",
+      "key_variables": ["USUBJID","CMSEQ"],
+      "required_variables": ["STUDYID","DOMAIN","USUBJID","CMSEQ","CMTRT","CMDECOD","CMCAT","CMSTDTC"],
+      "controlled_terms": {
+        "CMONGOING": ["Y","N"]
+      }
+    },
+    "MH": {
+      "label": "Medical History",
+      "class": "Events",
+      "key_variables": ["USUBJID","MHSEQ"],
+      "required_variables": ["STUDYID","DOMAIN","USUBJID","MHSEQ","MHTERM","MHDECOD","MHBODSYS","MHPRESP","MHOCCUR"],
+      "controlled_terms": {
+        "MHPRESP": ["Y"],
+        "MHOCCUR": ["Y","N","UNKNOWN"]
+      }
+    },
+    "DS": {
+      "label": "Disposition",
+      "class": "Events",
+      "key_variables": ["USUBJID","DSSEQ"],
+      "required_variables": ["STUDYID","DOMAIN","USUBJID","DSSEQ","DSTERM","DSDECOD","DSCAT","DSSTDTC"],
+      "controlled_terms": {
+        "DSCAT": ["DISPOSITION EVENT","PROTOCOL MILESTONE"],
+        "DSDECOD": ["COMPLETED","ADVERSE EVENT","DEATH","WITHDRAWAL BY SUBJECT","PROTOCOL DEVIATION","LACK OF EFFICACY","LOST TO FOLLOW-UP","PHYSICIAN DECISION"]
+      }
+    }
+  },
+  "date_format": {
+    "sdtm_date": "YYYY-MM-DD",
+    "sdtm_datetime": "YYYY-MM-DDThh:mm:ss",
+    "iso8601_regex": "^\\d{4}(-\\d{2}(-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?)?)?$"
+  },
+  "quality_rule_ids": {
+    "SD001": "Required variable missing",
+    "SD002": "Controlled terminology violation",
+    "SD003": "Duplicate key record",
+    "SD004": "Invalid ISO 8601 date format",
+    "SD005": "USUBJID referential integrity failure",
+    "SD006": "Date sequence violation (end before start)",
+    "SD007": "AE start date outside study period",
+    "SD008": "Numeric value out of plausible range"
+  }
+}
